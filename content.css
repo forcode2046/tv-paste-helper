@@ -1,0 +1,271 @@
+/* TV 粘贴助手 v2 - 样式 */
+
+#__tvpaste_root {
+  position: fixed;
+  right: 10px;
+  top: 34%;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#__tvpaste_panel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  min-width: 208px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  border-radius: 14px;
+  background: rgba(16, 16, 18, 0.92);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+#__tvpaste_panel.__tvpaste_hidden {
+  display: none !important;
+}
+
+.__tvpaste_mbtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(34, 120, 214, 0.92);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  transition: transform 0.08s ease, background 0.15s ease;
+  user-select: none;
+}
+
+.__tvpaste_mbtn:active {
+  transform: scale(0.93);
+  background: rgba(28, 92, 180, 0.98);
+}
+
+/* 悬浮主按钮（缩小到原来一半：78 -> 39） */
+#__tvpaste_menu {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  font-size: 0;
+  background: rgba(22, 150, 90, 0.95);
+}
+
+/* 主按钮图标：纯 CSS 三条横线（不依赖系统字体，避免缺字方块） */
+#__tvpaste_menu::before {
+  content: '';
+  display: block;
+  width: 17px;
+  height: 2px;
+  border-radius: 1px;
+  background: #fff;
+  box-shadow: 0 -5px 0 #fff, 0 5px 0 #fff;
+}
+
+/* 面板里的文字按钮（字号与间距缩小） */
+.__tvpaste_panelbtn {
+  min-width: 128px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: 18px;
+  font-weight: 500;
+  justify-content: flex-start;
+  gap: 7px;
+  background: rgba(36, 36, 42, 0.96);
+}
+
+/* 面板右上角收起按钮 */
+.__tvpaste_panelclose {
+  width: 38px;
+  height: 24px;
+  align-self: flex-end;
+  border-radius: 7px;
+  font-size: 15px;
+  background: rgba(74, 74, 80, 0.92);
+}
+
+.__tvpaste_panelbtn:hover {
+  background: rgba(52, 52, 60, 0.98);
+}
+
+/* 选中文字后的浮动菜单 */
+#__tvpaste_selmenu {
+  position: fixed;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 16px;
+  background: rgba(16, 16, 18, 0.94);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#__tvpaste_selmenu .__tvpaste_mbtn {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  font-size: 30px;
+  background: rgba(40, 40, 46, 0.96);
+}
+
+#__tvpaste_selmenu .__tvpaste_mbtn:active {
+  background: rgba(60, 60, 68, 0.98);
+}
+
+/* 提示条 */
+#__tvpaste_toast {
+  position: fixed;
+  left: 50%;
+  bottom: 13%;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 2147483647;
+  max-width: 78vw;
+  padding: 14px 22px;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 20px;
+  line-height: 1.5;
+  font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: rgba(18, 18, 20, 0.94);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  word-break: break-all;
+}
+
+#__tvpaste_toast.__tvpaste_show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+
+/* ===== 显示设置控件（缩放/亮度/对比度/夜间模式） ===== */
+.__tvpaste_sep {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  margin: 2px 0;
+}
+
+.__tvpaste_zoomrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.__tvpaste_zbtn {
+  width: 42px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(36, 36, 42, 0.96);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.__tvpaste_zbtn:active {
+  background: rgba(60, 60, 68, 0.98);
+}
+
+.__tvpaste_zval {
+  flex: 1;
+  text-align: center;
+  color: #fff;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.__tvpaste_sliderrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 2px;
+}
+
+.__tvpaste_slabel {
+  width: 32px;
+  flex: 0 0 auto;
+  color: #cfcfcf;
+  font-size: 13px;
+}
+
+.__tvpaste_range {
+  flex: 1;
+  width: 100px;
+  height: 24px;
+  accent-color: #2fa8f0;
+  cursor: pointer;
+}
+
+.__tvpaste_nightbtn {
+  justify-content: center;
+}
+
+.__tvpaste_nightbtn.__tvpaste_on {
+  background: rgba(140, 90, 220, 0.95);
+}
+
+/* ===== 翻页按钮两列网格 ===== */
+.__tvpaste_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.__tvpaste_grid .__tvpaste_panelbtn {
+  min-width: 0;
+  width: 100%;
+  height: 38px;
+  padding: 0 4px;
+  font-size: 15px;
+  justify-content: center;
+  gap: 3px;
+}
+
+/* 面板直接子按钮（锁定翻页 / 夜间模式）占满整行 */
+#__tvpaste_panel > .__tvpaste_panelbtn {
+  width: 100%;
+  min-width: 0;
+}
+
+/* 锁定提示浮标 */
+#__tvpaste_lockhint {
+  position: fixed;
+  right: 10px;
+  top: 8px;
+  z-index: 2147483647;
+  max-width: 76vw;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(140, 90, 220, 0.96);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+  display: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+#__tvpaste_lockhint.__tvpaste_show { display: block; }

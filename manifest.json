@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "TV 粘贴助手",
+  "version": "2.2.0",
+  "description": "电视/盒子浏览器专用：选中文字自动弹出复制/剪切/删除菜单，悬浮按钮一键粘贴/全选。",
+  "permissions": [
+    "clipboardRead",
+    "clipboardWrite",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "icons": {
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
