@@ -269,3 +269,21 @@
   font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 #__tvpaste_lockhint.__tvpaste_show { display: block; }
+
+/* 禁用页面右上角的“恢复”小圆点 */
+#__tvpaste_restoredot {
+  position: fixed;
+  right: 6px;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(120, 120, 130, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  z-index: 2147483647;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+#__tvpaste_restoredot:hover {
+  background: rgba(34, 150, 90, 0.92);
+}

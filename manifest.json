@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "TV 粘贴助手",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "电视/盒子浏览器专用：选中文字自动弹出复制/剪切/删除菜单，悬浮按钮一键粘贴/全选。",
   "permissions": [
     "clipboardRead",

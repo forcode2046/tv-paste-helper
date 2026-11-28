@@ -142,6 +142,59 @@
   } catch (e) {}
 
 
+  /* ================= 按域名禁用 / 恢复 ================= */
+  var DISABLED_KEY = '__tvpaste_disabled';
+  var pageHost = location.hostname || '';
+
+  function getDisabledList(cb) {
+    try {
+      chrome.storage.local.get([DISABLED_KEY], function (r) {
+        cb((r && r[DISABLED_KEY]) || {});
+      });
+    } catch (e) { cb({}); }
+  }
+  function setPageDisabled(disabled) {
+    try {
+      chrome.storage.local.get([DISABLED_KEY], function (r) {
+        var list = (r && r[DISABLED_KEY]) || {};
+        if (disabled) list[pageHost] = true; else delete list[pageHost];
+        var o = {}; o[DISABLED_KEY] = list;
+        chrome.storage.local.set(o);
+      });
+    } catch (e) {}
+  }
+
+  function clearAllDisplayEffects() {
+    try {
+      if (document.body) {
+        document.body.style.zoom = '';
+        document.body.style.transform = '';
+        document.body.style.transformOrigin = '';
+      }
+      document.documentElement.style.filter = '';
+      var st = document.getElementById('__tvpaste_nightcss');
+      if (st) st.remove();
+      var fx = document.getElementById('__tvpaste_fx');
+      if (fx) fx.remove();
+    } catch (e) {}
+  }
+
+  // 禁用页面右上角的“恢复”小圆点
+  function buildRestoreDot() {
+    var dot = document.getElementById('__tvpaste_restoredot');
+    if (dot) return;
+    dot = document.createElement('div');
+    dot.id = '__tvpaste_restoredot';
+    dot.title = 'TV 粘贴助手已在本页禁用，点击恢复';
+    dot.addEventListener('mousedown', function (e) { e.preventDefault(); e.stopPropagation(); });
+    dot.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setPageDisabled(false);
+      try { location.reload(); } catch (e2) {}
+    });
+    document.documentElement.appendChild(dot);
+  }
+
   /* ================= 翻页 / 锁定滚动 ================= */
   var lockAction = null;      // 'up' | 'down' | null
   var lockToggleOn = false;   // “锁定翻页”开关
@@ -641,6 +694,23 @@
     panel.appendChild(grid);
     panel.appendChild(lockBtn);
 
+    var disableBtn = makeBtn('🚫', '在当前页面禁用扩展', '__tvpaste_panelbtn');
+    disableBtn.textContent = '🚫 本页禁用';
+    disableBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      hidePanel();
+      clearLock(true);
+      setPageDisabled(true);
+      clearAllDisplayEffects();
+      var rootEl = document.getElementById('__tvpaste_root');
+      if (rootEl) rootEl.remove();
+      var menuEl2 = document.getElementById('__tvpaste_selmenu');
+      if (menuEl2) menuEl2.remove();
+      buildRestoreDot();
+      toast('本页已禁用，点右上角小圆点可恢复', true);
+    });
+    panel.appendChild(disableBtn);
+
     // ===== 显示设置区：缩放 / 亮度 / 对比度 / 夜间模式 =====
     var sep = document.createElement('div');
     sep.className = '__tvpaste_sep';
@@ -846,11 +916,18 @@
     }, true);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      buildFloating();
+  function initPage() {
+    getDisabledList(function (list) {
+      if (list && list[pageHost]) {
+        buildRestoreDot();
+      } else {
+        buildFloating();
+      }
     });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPage);
   } else {
-    buildFloating();
+    initPage();
   }
 })();
