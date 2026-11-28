@@ -28,6 +28,7 @@ There is no paste entry point in the system, browser, or keyboard layers. This e
 | Brightness | 0.1 ~ 1.3 |
 | Contrast | 0.6 ~ 1.6 |
 | Night Mode | Full-page inverted colors, images keep original colors |
+| Disable Here | Panel button "🚫 Disable Here" hides the widget on this site; a tiny dot at top-right restores it (remembered per hostname) |
 
 All display settings are saved and synced across pages.
 
@@ -65,8 +66,8 @@ All display settings are saved and synced across pages.
 
 - **Repository**: https://github.com/forcode2046/tv-paste-helper
 - **Release**: https://github.com/forcode2046/tv-paste-helper/releases/tag/v2.2.0
-- **English package**: [`dist/TVPasteHelper-2.2.0-en.zip`](dist/TVPasteHelper-2.2.0-en.zip)
-- **Chinese package**: [`dist/TVPasteHelper-2.2.0.zip`](dist/TVPasteHelper-2.2.0.zip)
+- **English package**: [`dist/TVPasteHelper-2.3.0-en.zip`](dist/TVPasteHelper-2.2.0-en.zip)
+- **Chinese package**: [`dist/TVPasteHelper-2.3.0.zip`](dist/TVPasteHelper-2.2.0.zip)
 
 ## Compatibility
 
