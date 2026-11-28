@@ -42,6 +42,7 @@
 
 - 中文版：`dist/TVPasteHelper-2.2.0.zip`（或 Release 附件）
 - 英文版：`dist/TVPasteHelper-2.2.0-en.zip`
+- **百度网盘（国内最方便）**：链接 <https://pan.baidu.com/s/133unineI9SSvkBrnx-qUrg?pwd=mctj> 提取码：**mctj**
 
 ## 安装
 
