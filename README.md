@@ -4,6 +4,8 @@
 
 > 基于 Chromium 110（狐猴浏览器 2.6.x）实测开发，也支持桌面 Chrome 开发者模式加载。
 
+[中文](README.md) | [English](README.en.md)
+
 ## 为什么需要它
 
 在电视盒子上用无线鼠标浏览网页时，常见问题：
@@ -29,6 +31,17 @@
 | 夜间模式 | 整页反色、图片保持原色、扩展按钮自身不受影响 |
 
 所有显示设置（缩放/亮度/对比度/夜间）自动保存并跨页面同步。
+
+## 效果预览
+
+| 功能面板 | 锁定翻页提示 | 实际使用 |
+|---|---|---|
+| <img src="docs/screenshots/panel.jpg" width="260"> | <img src="docs/screenshots/lock-hint.jpg" width="260"> | <img src="docs/screenshots/in-use.jpg" width="260"> |
+
+## 下载
+
+- 中文版：`dist/TVPasteHelper-2.2.0.zip`（或 Release 附件）
+- 英文版：`dist/TVPasteHelper-2.2.0-en.zip`
 
 ## 安装
 
